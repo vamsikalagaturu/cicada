@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="bottom"
+        android:orientation="horizontal">
+
+        <TextClock
+            android:id="@+id/w_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-light"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:includeFontPadding="false"
+            android:textColor="#ECEFF4"
+            android:textSize="52sp" />
+
+        <!-- a narrow clock is 2 cells, which ranges from ~110 to ~200 dp across launchers: the time shrinks to fit -->
+        <TextClock
+            android:id="@+id/w_time_fit"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:autoSizeMaxTextSize="64sp"
+            android:autoSizeMinTextSize="20sp"
+            android:autoSizeStepGranularity="1sp"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="sans-serif-light"
+            android:format12Hour="h:mm"
+            android:format24Hour="HH:mm"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="#ECEFF4"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/w_dates"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginBottom="6dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextClock
+                android:id="@+id/w_day"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:format12Hour="EEEE"
+                android:format24Hour="EEEE"
+                android:textColor="#88C0D0"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextClock
+                android:id="@+id/w_date"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:format12Hour="d MMMM"
+                android:format24Hour="d MMMM"
+                android:textColor="#D8DEE9"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextClock
+        android:id="@+id/w_date_below"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:format12Hour="EEE, d MMM"
+        android:format24Hour="EEE, d MMM"
+        android:textColor="#88C0D0"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/w_cities"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <LinearLayout android:id="@+id/w_city1" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/w_city1_name" android:text="London" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:maxLines="1" android:ellipsize="end" android:textColor="#8C97AC" android:textSize="11sp" />
+            <TextClock android:id="@+id/w_city1_time" android:timeZone="Europe/London" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:format12Hour="h:mm a" android:format24Hour="HH:mm" android:textColor="#E5E9F0" android:textSize="18sp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/w_city2" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/w_city2_name" android:text="New York" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:maxLines="1" android:ellipsize="end" android:textColor="#8C97AC" android:textSize="11sp" />
+            <TextClock android:id="@+id/w_city2_time" android:timeZone="America/New_York" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:format12Hour="h:mm a" android:format24Hour="HH:mm" android:textColor="#E5E9F0" android:textSize="18sp" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/w_city3" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/w_city3_name" android:text="Tokyo" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:maxLines="1" android:ellipsize="end" android:textColor="#8C97AC" android:textSize="11sp" />
+            <TextClock android:id="@+id/w_city3_time" android:timeZone="Asia/Tokyo" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:format12Hour="h:mm a" android:format24Hour="HH:mm" android:textColor="#E5E9F0" android:textSize="18sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/w_city_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="vertical"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/w_next"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/w_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/widget_chip"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="3dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/w_status_icon"
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:layout_marginEnd="5dp"
+                android:src="@drawable/ic_w_hourglass" />
+
+            <TextView
+                android:id="@+id/w_status_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:maxLines="1"
+                android:textColor="#D08770"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Chronometer
+                android:id="@+id/w_chrono"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:maxLines="1"
+                android:textColor="#ECEFF4"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/w_rem"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:layout_marginEnd="5dp"
+                android:src="@drawable/ic_w_bell"
+                android:tint="#EBCB8B" />
+
+            <TextView
+                android:id="@+id/w_rem_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#EBCB8B"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/w_rem_below"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="13dp"
+            android:layout_height="13dp"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="5dp"
+            android:src="@drawable/ic_w_bell"
+            android:tint="#EBCB8B" />
+
+        <TextView
+            android:id="@+id/w_rem_below_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="3"
+            android:textColor="#EBCB8B"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

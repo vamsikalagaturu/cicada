@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Cicada" parent="CicadaBase" />
+
+    <style name="CicadaBase" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/nord0</item>
+        <item name="android:windowSplashScreenBackground">@color/nord0</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:colorAccent">#88C0D0</item>
+        <!-- raylib sizes its surface once; a window kept clear of a punch-hole would shrink under it and squash every
+             frame. The safe area keeps content clear of the cutout instead. -->
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    </style>
+
+    <!-- a bottom sheet over the home screen: DialSettings pins the window to the bottom, full width -->
+    <style name="CicadaSheet" parent="@android:style/Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:colorAccent">#88C0D0</item>
+        <item name="android:windowMinWidthMajor">100%</item>
+        <item name="android:windowMinWidthMinor">100%</item>
+    </style>
+</resources>

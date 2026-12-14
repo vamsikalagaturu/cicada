@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="432" height="432">
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#88C0D0" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#88C0D0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="108" height="108" rx="24" fill="#2E3440"/>
+  <!-- an atom whose two electrons stand where a clock's hands would at 10:40 -->
+  <circle cx="54" cy="54" r="20" fill="url(#glow)"/>
+  <g fill="none" stroke="#88C0D0" stroke-opacity="0.45" stroke-width="2.5">
+    <circle cx="54" cy="54" r="36"/>
+    <circle cx="54" cy="54" r="20"/>
+  </g>
+  <g fill="#ECEFF4">
+    <circle cx="54" cy="54" r="7"/>
+    <circle cx="22.82" cy="72" r="6.5"/>
+    <circle cx="41.14" cy="38.68" r="5.5"/>
+  </g>
+</svg>

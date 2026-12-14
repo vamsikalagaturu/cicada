@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_clock">Time and date, with world clocks, what is running and the next reminder as it grows</string>
+    <string name="widget_world">Your cities, their time, day and offset</string>
+    <string name="widget_timer">Start, pause and stop timers from the home screen</string>
+    <string name="widget_stopwatch">Start, lap and reset, with the latest laps</string>
+    <string name="widget_alarms">The next alarms, with a switch for each</string>
+    <string name="widget_dial">An analog clock with the date and the next alarm</string>
+    <string name="widget_reminders">What is coming up, and a quick way to add more</string>
+</resources>

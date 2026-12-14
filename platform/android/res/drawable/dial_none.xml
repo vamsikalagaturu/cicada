@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AnalogClock scales its hands by this dial's size; the face itself is drawn behind the text, by an ImageView -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp" android:height="400dp" android:viewportWidth="252" android:viewportHeight="252">
+    <path android:fillColor="#00000000" android:pathData="M0,0h1v1h-1z" />
+</vector>

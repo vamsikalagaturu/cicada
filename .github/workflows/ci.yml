@@ -1,0 +1,50 @@
+# Every PR into main: the Linux build and the Android APK (debug-signed).
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  ANDROID_HOME: /home/runner/android-sdk
+  ANDROID_NDK: /home/runner/android-sdk/ndk/28.2.13676358
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build pkg-config libwayland-dev libxkbcommon-dev \
+            wayland-protocols libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev zip
+      - name: Sources
+        run: platform/fetch.sh
+      - name: Linux
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build --target cicada
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Cache Android SDK packages
+        id: sdk
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/android-sdk
+          key: android-sdk-home-ndk28.2.13676358-bt36.1.0-p36.1
+      - name: SDK packages
+        if: steps.sdk.outputs.cache-hit != 'true'
+        run: |
+          SM=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+          yes | "$SM" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
+          "$SM" --sdk_root="$ANDROID_HOME" "ndk;28.2.13676358" "build-tools;36.1.0" "platforms;android-36.1" >/dev/null
+      - name: Android
+        run: platform/android/build.sh

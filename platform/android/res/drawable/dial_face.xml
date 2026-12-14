@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="252dp" android:height="252dp" android:viewportWidth="252" android:viewportHeight="252">
+    <!-- drawn on 270 with the face at radius 125; the viewport crops to the face, so the widget fills with it -->
+    <group android:translateX="-9" android:translateY="-9">
+    <path android:pathData="M135,10a125,125 0 1,1 0,250a125,125 0 1,1 0,-250z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="135" android:centerY="108" android:gradientRadius="160"
+                android:startColor="#4C566A" android:endColor="#2B303B" />
+        </aapt:attr>
+    </path>
+    <!-- the rim is its own path: as the stroke of the gradient-filled face above, it was not drawn -->
+    <path android:pathData="M135,11.25a123.75,123.75 0 1,1 0,247.5a123.75,123.75 0 1,1 0,-247.5z"
+        android:strokeColor="#8088C0D0" android:strokeWidth="2.5" />
+    <!-- hours: a dot each, a bar at the quarters -->
+    <path android:fillColor="#F2D8DEE9"
+        android:pathData="M184,43.2a4,4 0 1,1 8,0a4,4 0 1,1 -8,0zM222.8,82a4,4 0 1,1 8,0a4,4 0 1,1 -8,0zM222.8,188a4,4 0 1,1 8,0a4,4 0 1,1 -8,0zM184,226.8a4,4 0 1,1 8,0a4,4 0 1,1 -8,0zM78,226.8a4,4 0 1,1 8,0a4,4 0 1,1 -8,0zM39.2,188a4,4 0 1,1 8,0a4,4 0 1,1 -8,0zM39.2,82a4,4 0 1,1 8,0a4,4 0 1,1 -8,0zM78,43.2a4,4 0 1,1 8,0a4,4 0 1,1 -8,0z" />
+    <path android:strokeColor="#88C0D0" android:strokeWidth="6" android:strokeLineCap="round"
+        android:pathData="M135,37L135,22M233,135L248,135M135,233L135,248M37,135L22,135" />
+    </group>
+</vector>

@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.20)
+project(cicada VERSION 0.1.0 DESCRIPTION "Clock, world clock, timers, stopwatch and reminders" LANGUAGES C)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+include(cmake/assets.cmake)
+cicada_assets(${CMAKE_CURRENT_BINARY_DIR}/generated)
+file(GLOB CICADA_SOURCES CONFIGURE_DEPENDS src/*.c)
+
+set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(PLATFORM Desktop CACHE STRING "" FORCE)
+set(OPENGL_VERSION 3.3 CACHE STRING "" FORCE)
+add_subdirectory(thirdparty/raylib EXCLUDE_FROM_ALL)
+
+add_executable(cicada ${CICADA_SOURCES} platform/linux/platform_linux.c ${CICADA_ASSET_SOURCES})
+target_include_directories(cicada PRIVATE src thirdparty/nanosvg)
+target_compile_definitions(cicada PRIVATE _GNU_SOURCE CICADA_VERSION="${PROJECT_VERSION}")
+target_compile_options(cicada PRIVATE -Wall -Wextra -Wno-unused-parameter)
+target_link_libraries(cicada PRIVATE raylib m)
+include(GNUInstallDirs)
+install(TARGETS cicada RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

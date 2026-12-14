@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- one timer, or the stopwatch at one row high: label, count, two buttons -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/r_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="3dp"
+    android:paddingBottom="3dp">
+
+    <LinearLayout
+        android:id="@+id/r_labels"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/r_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#ECEFF4"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/r_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="#8C97AC"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <Chronometer
+        android:id="@+id/r_chrono"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:fontFamily="sans-serif-light"
+        android:fontFeatureSettings="tnum"
+        android:includeFontPadding="false"
+        android:textColor="#ECEFF4"
+        android:textSize="24sp" />
+
+    <ImageView
+        android:id="@+id/r_b2"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/w_circle"
+        android:padding="9dp" />
+
+    <ImageView
+        android:id="@+id/r_b1"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/w_circle"
+        android:padding="9dp" />
+</LinearLayout>

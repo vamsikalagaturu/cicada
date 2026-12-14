@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a reminder where there is no room for a "when" column: what, then when -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/r_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="2dp"
+    android:paddingBottom="2dp">
+
+    <TextView
+        android:id="@+id/r_right"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="#ECEFF4"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/r_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFeatureSettings="tnum"
+        android:maxLines="1"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+</LinearLayout>

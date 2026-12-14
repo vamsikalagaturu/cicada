@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the icon on the splash however cicada is opened: Android otherwise shows it only for the launcher, and a
+         widget or notification gets a bare colour -->
+    <style name="Cicada" parent="CicadaBase">
+        <item name="android:windowSplashScreenBehavior">icon_preferred</item>
+    </style>
+</resources>

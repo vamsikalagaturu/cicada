@@ -1,0 +1,8 @@
+/thirdparty/
+/build/
+/build-*/
+/compile_commands.json
+/.cache/
+/.claude/
+/.claude-tmp/
+*.apk

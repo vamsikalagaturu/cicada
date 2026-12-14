@@ -1,0 +1,67 @@
+# On main: when project() VERSION in CMakeLists.txt has no release yet, platform/release.sh publishes vX.Y.Z. The APK
+# is signed with the key every earlier release used (secrets CICADA_KEYSTORE_B64 and CICADA_KEYSTORE_PASS), or phones
+# would refuse the update.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ANDROID_HOME: /home/runner/android-sdk
+      ANDROID_NDK: /home/runner/android-sdk/ndk/28.2.13676358
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        id: version
+        run: |
+          v=$(sed -n 's/^project(cicada VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          if gh release view "v$v" >/dev/null 2>&1; then echo "new=0" >>"$GITHUB_OUTPUT"; else echo "new=1" >>"$GITHUB_OUTPUT"; fi
+      - name: Packages
+        if: steps.version.outputs.new == '1'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build pkg-config libwayland-dev libxkbcommon-dev \
+            wayland-protocols libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev zip
+      - uses: actions/setup-java@v4
+        if: steps.version.outputs.new == '1'
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Cache Android SDK packages
+        id: sdk
+        if: steps.version.outputs.new == '1'
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/android-sdk
+          key: android-sdk-home-ndk28.2.13676358-bt36.1.0-p36.1
+      - name: SDK packages
+        if: steps.version.outputs.new == '1' && steps.sdk.outputs.cache-hit != 'true'
+        run: |
+          SM=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
+          yes | "$SM" --sdk_root="$ANDROID_HOME" --licenses >/dev/null
+          "$SM" --sdk_root="$ANDROID_HOME" "ndk;28.2.13676358" "build-tools;36.1.0" "platforms;android-36.1" >/dev/null
+      - name: Signing key
+        if: steps.version.outputs.new == '1'
+        env:
+          KEYSTORE: ${{ secrets.CICADA_KEYSTORE_B64 }}
+        run: |
+          [ -n "$KEYSTORE" ] || { echo "secret CICADA_KEYSTORE_B64 is missing" >&2; exit 1; }
+          echo "$KEYSTORE" | base64 -d >"$RUNNER_TEMP/release.keystore"
+      - name: Release
+        if: steps.version.outputs.new == '1'
+        env:
+          CICADA_KEYSTORE: ${{ runner.temp }}/release.keystore
+          CICADA_KEYSTORE_PASS: ${{ secrets.CICADA_KEYSTORE_PASS }}
+        run: platform/release.sh

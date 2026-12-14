@@ -1,0 +1,6 @@
+<!-- an on/off switch: track and knob, drawn whole so a widget can show it as one image -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="44dp" android:height="26dp" android:viewportWidth="44" android:viewportHeight="26">
+    <path android:fillColor="#88C0D0" android:pathData="M13,0h18a13,13 0 0 1 0,26h-18a13,13 0 0 1 0,-26z" />
+    <path android:fillColor="#2E3440" android:pathData="M31,3a10,10 0 1 1 0,20a10,10 0 1 1 0,-20z" />
+</vector>
